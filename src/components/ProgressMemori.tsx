@@ -2,16 +2,19 @@ import type { FC } from 'react';
 import { SCENES, WARNA } from '../data';
 import { clamp01 } from '../lib/utils';
 
-export const ProgressMemori: FC<{ aktifIndex: number; lokalP: number }> = ({ aktifIndex, lokalP }) => (
+export const ProgressMemori: FC<{ aktifIndex: number; lokalP: number }> = ({
+  aktifIndex,
+  lokalP
+}) => (
   <div
     style={{
       position: 'absolute',
       top: 156,
-      left: 60,
+      left: 100,
       width: 880,
       display: 'flex',
       gap: 6,
-      alignItems: 'center',
+      alignItems: 'center'
     }}
   >
     {SCENES.map((scItem, i) => {
@@ -24,7 +27,7 @@ export const ProgressMemori: FC<{ aktifIndex: number; lokalP: number }> = ({ akt
             height: 5,
             borderRadius: 999,
             backgroundColor: 'rgba(244, 235, 221, 0.28)',
-            overflow: 'hidden',
+            overflow: 'hidden'
           }}
         >
           <div
@@ -32,7 +35,7 @@ export const ProgressMemori: FC<{ aktifIndex: number; lokalP: number }> = ({ akt
               width: `${(fill * 100).toFixed(2)}%`,
               height: '100%',
               backgroundColor: WARNA.kertas,
-              borderRadius: 999,
+              borderRadius: 999
             }}
           />
         </div>

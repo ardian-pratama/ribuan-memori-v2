@@ -7,7 +7,10 @@ import { FPS, WARNA } from '../data';
 import type { Foto, Rasa } from '../data';
 import { FONT_IOS } from '../design/tokens';
 
-const CLAMP = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
+const CLAMP = {
+  extrapolateLeft: 'clamp' as const,
+  extrapolateRight: 'clamp' as const
+};
 
 const POLAROID_S02: ReadonlyArray<{
   foto: Foto;
@@ -19,15 +22,24 @@ const POLAROID_S02: ReadonlyArray<{
 }> = [
   { foto: 'berdua', rasa: 'tanya', left: 105, top: 315, rot: -6, delay: 0 },
   { foto: 'jendela', rasa: 'tanya', left: 325, top: 350, rot: 3, delay: 10 },
-  { foto: 'apiUnggun', rasa: 'hangat', left: 505, top: 410, rot: 8, delay: 20 },
+  { foto: 'apiUnggun', rasa: 'hangat', left: 505, top: 410, rot: 8, delay: 20 }
 ];
 
 const S01: FC<{ p: number; f: number }> = ({ p, f }) => {
-  const op = interpolate(f, [0, 12], [0, 1], { easing: Easing.out(Easing.quad), ...CLAMP });
-  const dy = interpolate(f, [0, 14], [-18, 0], { easing: Easing.out(Easing.cubic), ...CLAMP });
+  const op = interpolate(f, [0, 12], [0, 1], {
+    easing: Easing.out(Easing.quad),
+    ...CLAMP
+  });
+  const dy = interpolate(f, [0, 14], [-18, 0], {
+    easing: Easing.out(Easing.cubic),
+    ...CLAMP
+  });
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: op }}>
-      <ProgressMemori aktifIndex={0} lokalP={p} />
+      <ProgressMemori
+        aktifIndex={0}
+        lokalP={p}
+      />
       <div
         style={{
           position: 'absolute',
@@ -37,7 +49,7 @@ const S01: FC<{ p: number; f: number }> = ({ p, f }) => {
           transform: `translateY(${dy.toFixed(2)}px)`,
           display: 'flex',
           alignItems: 'center',
-          gap: 12,
+          gap: 12
         }}
       >
         <span
@@ -47,7 +59,7 @@ const S01: FC<{ p: number; f: number }> = ({ p, f }) => {
             fontWeight: 700,
             color: WARNA.kertas,
             letterSpacing: '-0.02em',
-            textShadow: '0 4px 18px rgba(27, 21, 18, 0.55)',
+            textShadow: '0 4px 18px rgba(27, 21, 18, 0.55)'
           }}
         >
           Kenangan
@@ -63,7 +75,7 @@ const S02: FC<{ p: number; f: number }> = ({ f }) => (
       const sp = spring({
         frame: Math.max(0, f - card.delay),
         fps: FPS,
-        config: { damping: 14, stiffness: 120, mass: 0.9 },
+        config: { damping: 14, stiffness: 120, mass: 0.9 }
       });
       const op = interpolate(f, [card.delay, card.delay + 8], [0, 1], CLAMP);
       const dropY = (1 - sp) * 60;
@@ -82,11 +94,23 @@ const S02: FC<{ p: number; f: number }> = ({ f }) => (
             boxShadow: '0 22px 46px rgba(10, 6, 4, 0.45)',
             transform: `translateY(${(dropY + driftY).toFixed(2)}px) rotate(${card.rot}deg) scale(${(0.86 + 0.14 * sp).toFixed(4)})`,
             opacity: op,
-            boxSizing: 'border-box',
+            boxSizing: 'border-box'
           }}
         >
-          <div style={{ width: '100%', height: 330, overflow: 'hidden', borderRadius: 3, backgroundColor: WARNA.bg }}>
-            <Siluet foto={card.foto} rasa={card.rasa} id={`s02-pol-${i}`} />
+          <div
+            style={{
+              width: '100%',
+              height: 330,
+              overflow: 'hidden',
+              borderRadius: 3,
+              backgroundColor: WARNA.bg
+            }}
+          >
+            <Siluet
+              foto={card.foto}
+              rasa={card.rasa}
+              id={`s02-pol-${i}`}
+            />
           </div>
         </div>
       );
@@ -95,7 +119,10 @@ const S02: FC<{ p: number; f: number }> = ({ f }) => (
 );
 
 const S03: FC<{ p: number; f: number }> = ({ p }) => {
-  const op = interpolate(p, [0, 1], [0, 0.65], { easing: Easing.inOut(Easing.quad), ...CLAMP });
+  const op = interpolate(p, [0, 1], [0, 0.65], {
+    easing: Easing.inOut(Easing.quad),
+    ...CLAMP
+  });
   return (
     <div
       style={{
@@ -103,15 +130,23 @@ const S03: FC<{ p: number; f: number }> = ({ p }) => {
         inset: 0,
         backgroundColor: '#888888',
         mixBlendMode: 'saturation',
-        opacity: op,
+        opacity: op
       }}
     />
   );
 };
 
 const S04: FC<{ p: number; f: number }> = ({ p }) => {
-  const blur = interpolate(p, [0, 1 / 3], [18, 0], { easing: Easing.out(Easing.cubic), ...CLAMP });
-  const reticleOp = interpolate(p, [0, 0.12, 0.45, 0.65], [0, 0.72, 0.72, 0], CLAMP);
+  const blur = interpolate(p, [0, 1 / 3], [18, 0], {
+    easing: Easing.out(Easing.cubic),
+    ...CLAMP
+  });
+  const reticleOp = interpolate(
+    p,
+    [0, 0.12, 0.45, 0.65],
+    [0, 0.72, 0.72, 0],
+    CLAMP
+  );
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       {blur > 0.1 ? (
@@ -120,21 +155,21 @@ const S04: FC<{ p: number; f: number }> = ({ p }) => {
             position: 'absolute',
             inset: 0,
             backdropFilter: `blur(${blur.toFixed(2)}px)`,
-            WebkitBackdropFilter: `blur(${blur.toFixed(2)}px)`,
+            WebkitBackdropFilter: `blur(${blur.toFixed(2)}px)`
           }}
         />
       ) : null}
       <div
         style={{
           position: 'absolute',
-          left: 340,
+          left: 380,
           top: 660,
           width: 320,
           height: 320,
           border: `2px solid rgba(232, 155, 76, ${reticleOp.toFixed(3)})`,
           borderRadius: 6,
           transform: `scale(${interpolate(p, [0, 1 / 3], [1.18, 1.0], CLAMP).toFixed(3)})`,
-          boxSizing: 'border-box',
+          boxSizing: 'border-box'
         }}
       >
         <div
@@ -145,7 +180,7 @@ const S04: FC<{ p: number; f: number }> = ({ p }) => {
             width: 2,
             height: 18,
             backgroundColor: `rgba(232, 155, 76, ${reticleOp.toFixed(3)})`,
-            transform: 'translateX(-50%)',
+            transform: 'translateX(-50%)'
           }}
         />
         <div
@@ -156,7 +191,7 @@ const S04: FC<{ p: number; f: number }> = ({ p }) => {
             width: 2,
             height: 18,
             backgroundColor: `rgba(232, 155, 76, ${reticleOp.toFixed(3)})`,
-            transform: 'translateX(-50%)',
+            transform: 'translateX(-50%)'
           }}
         />
       </div>
@@ -165,9 +200,19 @@ const S04: FC<{ p: number; f: number }> = ({ p }) => {
 };
 
 const S05: FC<{ p: number; f: number }> = ({ f }) => {
-  const op = interpolate(f, [0, 10], [0, 1], { easing: Easing.out(Easing.quad), ...CLAMP });
-  const sp = spring({ frame: f, fps: FPS, config: { damping: 14, stiffness: 150, mass: 0.8 } });
-  const lineH = interpolate(f, [0, 16], [0, 520], { easing: Easing.out(Easing.cubic), ...CLAMP });
+  const op = interpolate(f, [0, 10], [0, 1], {
+    easing: Easing.out(Easing.quad),
+    ...CLAMP
+  });
+  const sp = spring({
+    frame: f,
+    fps: FPS,
+    config: { damping: 14, stiffness: 150, mass: 0.8 }
+  });
+  const lineH = interpolate(f, [0, 16], [0, 520], {
+    easing: Easing.out(Easing.cubic),
+    ...CLAMP
+  });
   const circleStyle = {
     width: 72,
     height: 72,
@@ -178,14 +223,14 @@ const S05: FC<{ p: number; f: number }> = ({ f }) => {
     WebkitBackdropFilter: 'blur(12px)',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as const;
   const labelStyle = {
     fontFamily: FONT_IOS,
     fontSize: 34,
     fontWeight: 600,
     color: WARNA.kertas,
-    textShadow: '0 2px 12px rgba(27, 21, 18, 0.72)',
+    textShadow: '0 2px 12px rgba(27, 21, 18, 0.72)'
   } as const;
 
   return (
@@ -193,11 +238,12 @@ const S05: FC<{ p: number; f: number }> = ({ f }) => {
       <div
         style={{
           position: 'absolute',
-          left: 499,
+          left: 539,
           top: 170,
           width: 2,
           height: Math.min(500, lineH),
-          background: 'linear-gradient(180deg, rgba(244,235,221,0) 0%, rgba(244,235,221,0.72) 22%, rgba(244,235,221,0.5) 100%)',
+          background:
+            'linear-gradient(180deg, rgba(244,235,221,0) 0%, rgba(244,235,221,0.72) 22%, rgba(244,235,221,0.5) 100%)'
         }}
       />
       <div
@@ -207,42 +253,49 @@ const S05: FC<{ p: number; f: number }> = ({ f }) => {
           top: 1050,
           width: 2,
           height: Math.min(430, lineH),
-          background: 'linear-gradient(180deg, rgba(244,235,221,0.5) 0%, rgba(244,235,221,0.72) 78%, rgba(244,235,221,0) 100%)',
+          background:
+            'linear-gradient(180deg, rgba(244,235,221,0.5) 0%, rgba(244,235,221,0.72) 78%, rgba(244,235,221,0) 100%)'
         }}
       />
       <div
         style={{
           position: 'absolute',
-          left: 60,
+          left: 100,
           width: 440,
           top: 190,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           gap: 10,
-          transform: `scale(${(0.85 + 0.15 * sp).toFixed(3)})`,
+          transform: `scale(${(0.85 + 0.15 * sp).toFixed(3)})`
         }}
       >
         <div style={circleStyle}>
-          <IkonHati size={34} color={WARNA.bata} />
+          <IkonHati
+            size={34}
+            color={WARNA.bata}
+          />
         </div>
         <span style={labelStyle}>Favorit</span>
       </div>
       <div
         style={{
           position: 'absolute',
-          left: 500,
+          left: 540,
           width: 440,
           top: 190,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           gap: 10,
-          transform: `scale(${(0.85 + 0.15 * sp).toFixed(3)})`,
+          transform: `scale(${(0.85 + 0.15 * sp).toFixed(3)})`
         }}
       >
         <div style={circleStyle}>
-          <IkonSampah size={32} color={WARNA.kertas} />
+          <IkonSampah
+            size={32}
+            color={WARNA.kertas}
+          />
         </div>
         <span style={labelStyle}>Hapus</span>
       </div>
@@ -250,10 +303,12 @@ const S05: FC<{ p: number; f: number }> = ({ f }) => {
   );
 };
 
-export const HIASAN_S01_05: Partial<Record<string, FC<{ p: number; f: number }>>> = {
+export const HIASAN_S01_05: Partial<
+  Record<string, FC<{ p: number; f: number }>>
+> = {
   S01,
   S02,
   S03,
   S04,
-  S05,
+  S05
 };

@@ -7,7 +7,10 @@ import type { Foto, Rasa } from '../data';
 import { FONT_IOS } from '../design/tokens';
 import { clamp01 } from '../lib/utils';
 
-const CLAMP = { extrapolateLeft: 'clamp' as const, extrapolateRight: 'clamp' as const };
+const CLAMP = {
+  extrapolateLeft: 'clamp' as const,
+  extrapolateRight: 'clamp' as const
+};
 
 const STRIP_S07: ReadonlyArray<{ foto: Foto; rasa: Rasa }> = [
   { foto: 'berdua', rasa: 'tanya' },
@@ -18,7 +21,7 @@ const STRIP_S07: ReadonlyArray<{ foto: Foto; rasa: Rasa }> = [
   { foto: 'jalan', rasa: 'hangat' },
   { foto: 'hujan', rasa: 'pedih' },
   { foto: 'berdua', rasa: 'hangat' },
-  { foto: 'rombongan', rasa: 'ikhlas' },
+  { foto: 'rombongan', rasa: 'ikhlas' }
 ];
 
 const GRID_PHOTOS: readonly Foto[] = [
@@ -28,7 +31,7 @@ const GRID_PHOTOS: readonly Foto[] = [
   'lambaian',
   'apiUnggun',
   'jalan',
-  'hujan',
+  'hujan'
 ];
 const GRID_RASAS: readonly Rasa[] = ['tanya', 'hangat', 'pedih', 'ikhlas'];
 
@@ -49,28 +52,34 @@ const S06: FC<{ p: number; f: number }> = ({ f }) => {
     boxShadow: '0 14px 36px rgba(10, 6, 4, 0.42)',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'center'
   };
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: 60,
+        left: 100,
         width: 880,
         top: 1090,
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
         gap: 112,
-        opacity: op,
+        opacity: op
       }}
     >
       <div style={{ ...btnBase, transform: `scale(${pulseHeart.toFixed(4)})` }}>
-        <IkonHati size={52} color={WARNA.bata} />
+        <IkonHati
+          size={52}
+          color={WARNA.bata}
+        />
       </div>
       <div style={{ ...btnBase, transform: `scale(${pulseTrash.toFixed(4)})` }}>
-        <IkonSampah size={48} color={WARNA.kertas} />
+        <IkonSampah
+          size={48}
+          color={WARNA.kertas}
+        />
       </div>
     </div>
   );
@@ -78,7 +87,10 @@ const S06: FC<{ p: number; f: number }> = ({ f }) => {
 
 const S07: FC<{ p: number; f: number }> = ({ p, f }) => {
   const op = interpolate(f, [0, 10], [0, 1], CLAMP);
-  const shiftX = interpolate(p, [0, 1], [60, -390], { easing: Easing.inOut(Easing.quad), ...CLAMP });
+  const shiftX = interpolate(p, [0, 1], [100, -478], {
+    easing: Easing.inOut(Easing.quad),
+    ...CLAMP
+  });
   return (
     <div style={{ position: 'absolute', inset: 0, opacity: op }}>
       <div
@@ -90,13 +102,28 @@ const S07: FC<{ p: number; f: number }> = ({ p, f }) => {
           fontSize: 44,
           fontWeight: 700,
           color: WARNA.kertas,
-          textShadow: '0 4px 16px rgba(27, 21, 18, 0.58)',
+          textShadow: '0 4px 16px rgba(27, 21, 18, 0.58)'
         }}
       >
         Foto
       </div>
-      <div style={{ position: 'absolute', top: 242, left: 0, width: W, height: 184, overflow: 'hidden' }}>
-        <div style={{ display: 'flex', gap: 18, transform: `translateX(${shiftX.toFixed(2)}px)` }}>
+      <div
+        style={{
+          position: 'absolute',
+          top: 242,
+          left: 0,
+          width: W,
+          height: 184,
+          overflow: 'hidden'
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            gap: 18,
+            transform: `translateX(${shiftX.toFixed(2)}px)`
+          }}
+        >
           {STRIP_S07.map((item, i) => (
             <div
               key={`strip-s07-${i}`}
@@ -107,10 +134,15 @@ const S07: FC<{ p: number; f: number }> = ({ p, f }) => {
                 overflow: 'hidden',
                 flexShrink: 0,
                 border: '2px solid rgba(244, 235, 221, 0.42)',
-                boxShadow: '0 10px 24px rgba(10, 6, 4, 0.36)',
+                boxSizing: 'border-box',
+                boxShadow: '0 10px 24px rgba(10, 6, 4, 0.36)'
               }}
             >
-              <Siluet foto={item.foto} rasa={item.rasa} id={`s07-th-${i}`} />
+              <Siluet
+                foto={item.foto}
+                rasa={item.rasa}
+                id={`s07-th-${i}`}
+              />
             </div>
           ))}
         </div>
@@ -123,9 +155,12 @@ const S08: FC<{ p: number; f: number }> = ({ f }) => {
   const sp = spring({
     frame: Math.max(0, f - 4),
     fps: FPS,
-    config: { damping: 11, stiffness: 170, mass: 0.7 },
+    config: { damping: 11, stiffness: 170, mass: 0.7 }
   });
-  const rippleP = interpolate(f, [4, 28], [0, 1], { easing: Easing.out(Easing.cubic), ...CLAMP });
+  const rippleP = interpolate(f, [4, 28], [0, 1], {
+    easing: Easing.out(Easing.cubic),
+    ...CLAMP
+  });
   const rippleOp = interpolate(f, [4, 28], [0.65, 0], CLAMP);
   const rScale = 1 + rippleP * 0.62;
 
@@ -133,11 +168,11 @@ const S08: FC<{ p: number; f: number }> = ({ f }) => {
     <div
       style={{
         position: 'absolute',
-        left: 860,
+        left: 540,
         top: 700,
         transform: 'translate(-50%, -50%)',
         width: 96,
-        height: 96,
+        height: 96
       }}
     >
       <div
@@ -147,7 +182,7 @@ const S08: FC<{ p: number; f: number }> = ({ f }) => {
           borderRadius: '50%',
           border: `3px solid ${WARNA.kertas}`,
           opacity: rippleOp,
-          transform: `scale(${rScale.toFixed(3)})`,
+          transform: `scale(${rScale.toFixed(3)})`
         }}
       />
       <div
@@ -160,30 +195,41 @@ const S08: FC<{ p: number; f: number }> = ({ f }) => {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          transform: `scale(${sp.toFixed(4)})`,
+          transform: `scale(${sp.toFixed(4)})`
         }}
       >
-        <IkonHati size={50} color={WARNA.bata} />
+        <IkonHati
+          size={50}
+          color={WARNA.bata}
+        />
       </div>
     </div>
   );
 };
 
 const S09: FC<{ p: number; f: number }> = ({ p, f }) => {
-  const pullScale = interpolate(p, [0, 1], [1.14, 0.88], { easing: Easing.out(Easing.quad), ...CLAMP });
+  const pullScale = interpolate(p, [0, 1], [1.14, 0.88], {
+    easing: Easing.out(Easing.quad),
+    ...CLAMP
+  });
   return (
-    <div style={{ position: 'absolute', inset: 0 }}>
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}
+    >
       <div
         style={{
-          position: 'absolute',
-          left: 60,
-          top: 230,
           width: 880,
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',
           gap: 14,
           transform: `scale(${pullScale.toFixed(4)})`,
-          transformOrigin: 'center center',
+          transformOrigin: 'center center'
         }}
       >
         {Array.from({ length: 24 }, (_, i) => {
@@ -194,7 +240,7 @@ const S09: FC<{ p: number; f: number }> = ({ p, f }) => {
           const sp = spring({
             frame: Math.max(0, f - delay),
             fps: FPS,
-            config: { damping: 16, stiffness: 150, mass: 0.75 },
+            config: { damping: 16, stiffness: 150, mass: 0.75 }
           });
           const foto = GRID_PHOTOS[(i * 3 + row) % GRID_PHOTOS.length];
           const rasa = GRID_RASAS[(i + col) % GRID_RASAS.length];
@@ -207,12 +253,17 @@ const S09: FC<{ p: number; f: number }> = ({ p, f }) => {
                 borderRadius: 12,
                 overflow: 'hidden',
                 border: '1.5px solid rgba(244, 235, 221, 0.35)',
+                boxSizing: 'border-box',
                 boxShadow: '0 8px 18px rgba(10, 6, 4, 0.32)',
                 transform: `scale(${(0.7 + 0.3 * sp).toFixed(3)})`,
-                opacity: clamp01(sp * 1.15) * 0.9,
+                opacity: clamp01(sp * 1.15) * 0.9
               }}
             >
-              <Siluet foto={foto} rasa={rasa} id={`s09-g-${i}`} />
+              <Siluet
+                foto={foto}
+                rasa={rasa}
+                id={`s09-g-${i}`}
+              />
             </div>
           );
         })}
@@ -222,16 +273,18 @@ const S09: FC<{ p: number; f: number }> = ({ p, f }) => {
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(ellipse 68% 36% at 50% 46%, rgba(27, 21, 18, 0.42) 0%, rgba(27, 21, 18, 0) 100%)',
+            'radial-gradient(ellipse 68% 36% at 50% 50%, rgba(27, 21, 18, 0.42) 0%, rgba(27, 21, 18, 0) 100%)'
         }}
       />
     </div>
   );
 };
 
-export const HIASAN_S06_09: Partial<Record<string, FC<{ p: number; f: number }>>> = {
+export const HIASAN_S06_09: Partial<
+  Record<string, FC<{ p: number; f: number }>>
+> = {
   S06,
   S07,
   S08,
-  S09,
+  S09
 };
