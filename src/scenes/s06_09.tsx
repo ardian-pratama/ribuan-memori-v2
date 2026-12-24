@@ -37,24 +37,6 @@ const GRID_RASAS: readonly Rasa[] = ['tanya', 'hangat', 'pedih', 'ikhlas'];
 
 const S06: FC<{ p: number; f: number }> = ({ f }) => {
   const op = interpolate(f, [0, 8], [0, 1], CLAMP);
-  const wave = Math.sin(f * 0.24);
-  const pulseHeart = 1 + Math.max(0, wave) * 0.14;
-  const pulseTrash = 1 + Math.max(0, -wave) * 0.14;
-
-  const btnBase: CSSProperties = {
-    width: 124,
-    height: 124,
-    borderRadius: '50%',
-    backgroundColor: 'rgba(42, 34, 30, 0.56)',
-    border: '2px solid rgba(244, 235, 221, 0.38)',
-    backdropFilter: 'blur(18px)',
-    WebkitBackdropFilter: 'blur(18px)',
-    boxShadow: '0 14px 36px rgba(10, 6, 4, 0.42)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0
-  };
 
   return (
     <div
@@ -70,20 +52,7 @@ const S06: FC<{ p: number; f: number }> = ({ f }) => {
         gap: 150,
         opacity: op
       }}
-    >
-      <div style={{ ...btnBase, transform: `scale(${pulseHeart.toFixed(4)})` }}>
-        <IkonHati
-          size={52}
-          color={WARNA.bata}
-        />
-      </div>
-      <div style={{ ...btnBase, transform: `scale(${pulseTrash.toFixed(4)})` }}>
-        <IkonSampah
-          size={48}
-          color={WARNA.kertas}
-        />
-      </div>
-    </div>
+    ></div>
   );
 };
 
@@ -154,20 +123,6 @@ const S07: FC<{ p: number; f: number }> = ({ p, f }) => {
 };
 
 const S08: FC<{ p: number; f: number }> = ({ f }) => {
-  const sp = spring({
-    frame: Math.max(0, f - 4),
-    fps: FPS,
-    config: { damping: 11, stiffness: 170, mass: 0.7 }
-  });
-
-  const rippleP = interpolate(f, [4, 28], [0, 1], {
-    easing: Easing.out(Easing.cubic),
-    ...CLAMP
-  });
-
-  const rippleOp = interpolate(f, [4, 28], [0.65, 0], CLAMP);
-  const rScale = 1 + rippleP * 0.62;
-
   return (
     <div
       style={{
@@ -179,49 +134,7 @@ const S08: FC<{ p: number; f: number }> = ({ f }) => {
         transform: 'translate(-50%, -50%)',
         transformOrigin: 'center center'
       }}
-    >
-      {/* Ripple */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: 124,
-          height: 124,
-          boxSizing: 'border-box',
-          borderRadius: '50%',
-          border: '3px solid rgba(244, 235, 221, 0.38)',
-          opacity: rippleOp,
-          transform: `scale(${rScale.toFixed(3)})`,
-          transformOrigin: 'center center'
-        }}
-      />
-
-      {/* Lingkaran hati */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: 124,
-          height: 124,
-          borderRadius: '50%',
-          backgroundColor: 'rgba(42, 34, 30, 0.56)',
-          border: '2px solid rgba(244, 235, 221, 0.38)',
-          backdropFilter: 'blur(18px)',
-          WebkitBackdropFilter: 'blur(18px)',
-          boxShadow: '0 14px 36px rgba(10, 6, 4, 0.42)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          transform: `scale(${sp.toFixed(4)})`,
-          transformOrigin: 'center center'
-        }}
-      >
-        <IkonHati
-          size={64}
-          color={WARNA.bata}
-        />
-      </div>
-    </div>
+    ></div>
   );
 };
 
