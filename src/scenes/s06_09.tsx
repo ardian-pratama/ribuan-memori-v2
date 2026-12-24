@@ -173,8 +173,8 @@ const S08: FC<{ p: number; f: number }> = ({ f }) => {
         position: 'absolute',
         left: '50%',
         bottom: 184,
-        width: 154,
-        height: 154,
+        width: 124,
+        height: 124,
         transform: 'translate(-50%, 50%)',
         transformOrigin: 'center center'
       }}
