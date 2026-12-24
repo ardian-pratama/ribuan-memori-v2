@@ -111,7 +111,7 @@ const S10: FC<{ p: number; f: number }> = ({ p, f }) => {
           width={32}
           height={32}
           viewBox='0 0 24 24'
-          fill={WARNA.jingga}
+          fill={WARNA.kertas}
         >
           <path d='M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z' />
         </svg>

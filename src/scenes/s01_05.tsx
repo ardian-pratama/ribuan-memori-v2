@@ -1,4 +1,4 @@
-import type { FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 import { Easing, interpolate, spring } from 'remotion';
 import { IkonHati, IkonSampah } from '../components/Ikon';
 import { ProgressMemori } from '../components/ProgressMemori';
@@ -56,7 +56,7 @@ const S01: FC<{ p: number; f: number }> = ({ p, f }) => {
           width={32}
           height={32}
           viewBox='0 0 24 24'
-          fill={WARNA.jingga}
+          fill={WARNA.kertas}
         >
           <path d='M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z' />
         </svg>
@@ -208,104 +208,52 @@ const S04: FC<{ p: number; f: number }> = ({ p }) => {
 };
 
 const S05: FC<{ p: number; f: number }> = ({ f }) => {
-  const op = interpolate(f, [0, 10], [0, 1], {
-    easing: Easing.out(Easing.quad),
-    ...CLAMP
-  });
-  const sp = spring({
-    frame: f,
-    fps: FPS,
-    config: { damping: 14, stiffness: 150, mass: 0.8 }
-  });
-  const lineH = interpolate(f, [0, 16], [0, 520], {
-    easing: Easing.out(Easing.cubic),
-    ...CLAMP
-  });
-  const circleStyle = {
-    width: 72,
-    height: 72,
+  const op = interpolate(f, [0, 8], [0, 1], CLAMP);
+  const wave = Math.sin(f * 0.24);
+  const pulseHeart = 1 + Math.max(0, wave) * 0.14;
+  const pulseTrash = 1 + Math.max(0, -wave) * 0.14;
+
+  const btnBase: CSSProperties = {
+    width: 124,
+    height: 124,
     borderRadius: '50%',
-    backgroundColor: 'rgba(27, 21, 18, 0.56)',
-    border: '1.5px solid rgba(244, 235, 221, 0.34)',
-    backdropFilter: 'blur(12px)',
-    WebkitBackdropFilter: 'blur(12px)',
+    backgroundColor: 'rgba(42, 34, 30, 0.56)',
+    border: '2px solid rgba(244, 235, 221, 0.38)',
+    backdropFilter: 'blur(18px)',
+    WebkitBackdropFilter: 'blur(18px)',
+    boxShadow: '0 14px 36px rgba(10, 6, 4, 0.42)',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center'
-  } as const;
-  const labelStyle = {
-    fontFamily: FONT_IOS,
-    fontSize: 34,
-    fontWeight: 600,
-    color: WARNA.kertas,
-    textShadow: '0 2px 12px rgba(27, 21, 18, 0.72)'
-  } as const;
+    justifyContent: 'center',
+    flexShrink: 0
+  };
 
   return (
-    <div style={{ position: 'absolute', inset: 0, opacity: op }}>
-      <div
-        style={{
-          position: 'absolute',
-          left: 539,
-          top: 170,
-          width: 2,
-          height: Math.min(500, lineH),
-          background:
-            'linear-gradient(180deg, rgba(244,235,221,0) 0%, rgba(244,235,221,0.72) 22%, rgba(244,235,221,0.5) 100%)'
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          left: 539,
-          bottom: 170,
-          width: 2,
-          height: Math.min(550, lineH),
-          background:
-            'linear-gradient(180deg, rgba(244,235,221,0.5) 0%, rgba(244,235,221,0.72) 78%, rgba(244,235,221,0) 100%)'
-        }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          left: 100,
-          width: 440,
-          top: 190,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 10,
-          transform: `scale(${(0.85 + 0.15 * sp).toFixed(3)})`
-        }}
-      >
-        <div style={circleStyle}>
-          <IkonHati
-            size={34}
-            color={WARNA.bata}
-          />
-        </div>
-        <span style={labelStyle}>Favorit</span>
+    <div
+      style={{
+        position: 'absolute',
+        left: '50%',
+        bottom: 184,
+        width: 880,
+        transform: 'translateX(-50%)',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: 150,
+        opacity: op
+      }}
+    >
+      <div style={{ ...btnBase, transform: `scale(${pulseHeart.toFixed(4)})` }}>
+        <IkonHati
+          size={52}
+          color={WARNA.bata}
+        />
       </div>
-      <div
-        style={{
-          position: 'absolute',
-          left: 540,
-          width: 440,
-          top: 190,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: 10,
-          transform: `scale(${(0.85 + 0.15 * sp).toFixed(3)})`
-        }}
-      >
-        <div style={circleStyle}>
-          <IkonSampah
-            size={32}
-            color={WARNA.kertas}
-          />
-        </div>
-        <span style={labelStyle}>Hapus</span>
+      <div style={{ ...btnBase, transform: `scale(${pulseTrash.toFixed(4)})` }}>
+        <IkonSampah
+          size={48}
+          color={WARNA.kertas}
+        />
       </div>
     </div>
   );
