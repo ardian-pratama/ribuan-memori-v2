@@ -239,7 +239,7 @@ const S05: FC<{ p: number; f: number }> = ({ f }) => {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        gap: 150,
+        gap: 350,
         opacity: op
       }}
     >
