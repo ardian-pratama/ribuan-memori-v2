@@ -321,7 +321,7 @@ const S17: FC<{ p: number; f: number }> = ({ f }) => {
       <div
         style={{
           position: 'absolute',
-          left: 60,
+          left: 100,
           top: 178,
           width: 64,
           height: 64,

@@ -8,7 +8,7 @@ import {
   computeCardExitStyle,
   computeCenterY,
   getLineRevealMetrics,
-  getLyricAnchor,
+  getLyricAnchor
 } from '../lib/lirikLayout';
 import type { Baris } from '../lib/parseLrc';
 import { beatPulse, cariIndexScene, clamp01, mixColor } from '../lib/utils';
@@ -36,34 +36,41 @@ const KartuLirik: FC<{
   offsetX = 0,
   offsetY = 0,
   extraScale = 1,
-  extraBlur = 0,
+  extraBlur = 0
 }) => {
   const sec = frame / FPS;
   const metrics = getLineRevealMetrics(baris, frame, size, rot);
   if (metrics.lines.length === 0 || cardOpacity <= 0.005) return null;
 
-  const latestWordFrame = metrics.latestIdx >= 0 ? baris.words[metrics.latestIdx].t * FPS : frame;
+  const latestWordFrame =
+    metrics.latestIdx >= 0 ? baris.words[metrics.latestIdx].t * FPS : frame;
   const prevBoxFrame = Math.max(0, latestWordFrame - 3);
   const prevMetrics =
-    metrics.latestIdx > 0 ? getLineRevealMetrics(baris, prevBoxFrame, size, rot) : metrics;
+    metrics.latestIdx > 0
+      ? getLineRevealMetrics(baris, prevBoxFrame, size, rot)
+      : metrics;
 
   const growP =
     metrics.latestIdx > 0
       ? spring({
           frame: Math.max(0, frame - (latestWordFrame - 2)),
           fps: FPS,
-          config: { damping: 20, stiffness: 210, mass: 0.7 },
+          config: { damping: 20, stiffness: 210, mass: 0.7 }
         })
       : 1;
 
   const clampedGrow = clamp01(growP);
   const smoothW = Math.max(
     metrics.cardW,
-    Math.round(prevMetrics.cardW + (metrics.cardW - prevMetrics.cardW) * clampedGrow),
+    Math.round(
+      prevMetrics.cardW + (metrics.cardW - prevMetrics.cardW) * clampedGrow
+    )
   );
   const smoothH = Math.max(
     metrics.cardH,
-    Math.round(prevMetrics.cardH + (metrics.cardH - prevMetrics.cardH) * clampedGrow),
+    Math.round(
+      prevMetrics.cardH + (metrics.cardH - prevMetrics.cardH) * clampedGrow
+    )
   );
 
   const beat = rasa === 'hangat' ? beatPulse(frame) * 0.012 : 0;
@@ -80,13 +87,18 @@ const KartuLirik: FC<{
   const enterP = spring({
     frame: Math.max(0, frame - (firstWordFrame - 2)),
     fps: FPS,
-    config: { damping: 18, stiffness: 150, mass: 0.85 },
+    config: { damping: 18, stiffness: 150, mass: 0.85 }
   });
-  const introAlpha = interpolate(frame, [firstWordFrame - 2, firstWordFrame + 7], [0, 1], {
-    easing: Easing.out(Easing.quad),
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const introAlpha = interpolate(
+    frame,
+    [firstWordFrame - 2, firstWordFrame + 7],
+    [0, 1],
+    {
+      easing: Easing.out(Easing.quad),
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp'
+    }
+  );
   const finalOpacity = clamp01(cardOpacity * introAlpha);
   const totalScale = (0.94 + 0.06 * enterP + beat) * extraScale;
   const wordGap = Math.round(size * 0.24);
@@ -95,13 +107,13 @@ const KartuLirik: FC<{
     <div
       style={{
         position: 'absolute',
-        left: 500,
+        left: 540,
         top: centerY,
         transform: `translate(-50%, -50%) translate(${offsetX + shakeX}px, ${offsetY + shakeY}px) rotate(${rot + idleRot}deg) scale(${totalScale})`,
         transformOrigin: 'center center',
         opacity: finalOpacity,
         filter: extraBlur > 0.05 ? `blur(${extraBlur.toFixed(2)}px)` : 'none',
-        pointerEvents: 'none',
+        pointerEvents: 'none'
       }}
     >
       <div
@@ -123,7 +135,7 @@ const KartuLirik: FC<{
           alignItems: 'center',
           justifyContent: 'center',
           gap: metrics.rowGap,
-          boxSizing: 'border-box',
+          boxSizing: 'border-box'
         }}
       >
         {metrics.lines.map((row, rowIdx) => (
@@ -136,26 +148,26 @@ const KartuLirik: FC<{
               columnGap: wordGap,
               height: metrics.lineHeight,
               lineHeight: `${metrics.lineHeight}px`,
-              whiteSpace: 'nowrap',
+              whiteSpace: 'nowrap'
             }}
           >
-            {row.words.map((word) => {
+            {row.words.map(word => {
               const localF = frame - word.t * FPS;
               const isActive = word.idx === metrics.latestIdx;
               const wAlpha = interpolate(localF, [-2, 6], [0, 1], {
                 easing: Easing.out(Easing.quad),
                 extrapolateLeft: 'clamp',
-                extrapolateRight: 'clamp',
+                extrapolateRight: 'clamp'
               });
               const wSpring = spring({
                 frame: Math.max(0, localF + 2),
                 fps: FPS,
-                config: { damping: 16, stiffness: 175, mass: 0.72 },
+                config: { damping: 16, stiffness: 175, mass: 0.72 }
               });
               const wBlur = interpolate(localF, [-2, 5], [5, 0], {
                 easing: Easing.out(Easing.quad),
                 extrapolateLeft: 'clamp',
-                extrapolateRight: 'clamp',
+                extrapolateRight: 'clamp'
               });
               const wY = (1 - wSpring) * 14;
               const wRot = (1 - wSpring) * (word.idx % 2 === 0 ? -3.2 : 2.6);
@@ -163,10 +175,15 @@ const KartuLirik: FC<{
               const nextWordT = baris.words[word.idx + 1]?.t;
               const settleProgress =
                 nextWordT !== undefined
-                  ? interpolate(sec, [nextWordT - 0.14, nextWordT + 0.04], [0, 1], {
-                      extrapolateLeft: 'clamp',
-                      extrapolateRight: 'clamp',
-                    })
+                  ? interpolate(
+                      sec,
+                      [nextWordT - 0.14, nextWordT + 0.04],
+                      [0, 1],
+                      {
+                        extrapolateLeft: 'clamp',
+                        extrapolateRight: 'clamp'
+                      }
+                    )
                   : colorT;
               const inkColor = isActive
                 ? mixColor(WARNA.bata, WARNA.bg, settleProgress * 0.45)
@@ -175,7 +192,7 @@ const KartuLirik: FC<{
                 ? interpolate(localF, [0, 8], [0, 1], {
                     easing: Easing.out(Easing.cubic),
                     extrapolateLeft: 'clamp',
-                    extrapolateRight: 'clamp',
+                    extrapolateRight: 'clamp'
                   })
                 : 0;
 
@@ -193,8 +210,9 @@ const KartuLirik: FC<{
                     opacity: wAlpha,
                     transform: `translateY(${wY.toFixed(2)}px) rotate(${wRot.toFixed(2)}deg)`,
                     transformOrigin: 'left bottom',
-                    filter: wBlur > 0.15 ? `blur(${wBlur.toFixed(2)}px)` : 'none',
-                    paddingRight: Math.round(size * 0.06),
+                    filter:
+                      wBlur > 0.15 ? `blur(${wBlur.toFixed(2)}px)` : 'none',
+                    paddingRight: Math.round(size * 0.06)
                   }}
                 >
                   {word.w}
@@ -210,7 +228,7 @@ const KartuLirik: FC<{
                         backgroundColor: WARNA.bata,
                         opacity: 0.72 * (1 - settleProgress * 0.65),
                         transform: `scaleX(${underlineScale.toFixed(3)}) rotate(-0.8deg)`,
-                        transformOrigin: 'left center',
+                        transformOrigin: 'left center'
                       }}
                     />
                   ) : null}
@@ -224,14 +242,18 @@ const KartuLirik: FC<{
   );
 };
 
-export const Lirik: FC<{ frame: number; lines: Baris[] }> = ({ frame, lines }) => {
+export const Lirik: FC<{ frame: number; lines: Baris[] }> = ({
+  frame,
+  lines
+}) => {
   if (lines.length === 0) return null;
   const idx = cariIndexScene(frame);
   const curr = SCENES[idx];
   const prev = idx > 0 ? SCENES[idx - 1] : null;
   const next = idx < SCENES.length - 1 ? SCENES[idx + 1] : null;
 
-  const findBaris = (n: number): Baris | undefined => lines.find((l) => l.n === n);
+  const findBaris = (n: number): Baris | undefined =>
+    lines.find(l => l.n === n);
   const currBaris = findBaris(curr.baris);
 
   if (next) {
@@ -248,7 +270,12 @@ export const Lirik: FC<{ frame: number; lines: Baris[] }> = ({ frame, lines }) =
         const aTo = getLyricAnchor(next);
         const size = aFrom.size + (aTo.size - aFrom.size) * e;
         const rot = aFrom.rot + (aTo.rot - aFrom.rot) * e;
-        const mFrom = getLineRevealMetrics(currBaris, frame, aFrom.size, aFrom.rot);
+        const mFrom = getLineRevealMetrics(
+          currBaris,
+          frame,
+          aFrom.size,
+          aFrom.rot
+        );
         const mTo = getLineRevealMetrics(currBaris, frame, aTo.size, aTo.rot);
         const yFrom = computeCenterY(aFrom, mFrom.cardH);
         const yTo = computeCenterY(aTo, mTo.cardH);
@@ -279,7 +306,11 @@ export const Lirik: FC<{ frame: number; lines: Baris[] }> = ({ frame, lines }) =
               baris={currBaris}
               frame={frame}
               size={aFrom.size}
-              centerY={computeCenterY(aFrom, getLineRevealMetrics(currBaris, frame, aFrom.size, aFrom.rot).cardH)}
+              centerY={computeCenterY(
+                aFrom,
+                getLineRevealMetrics(currBaris, frame, aFrom.size, aFrom.rot)
+                  .cardH
+              )}
               rot={aFrom.rot}
               rasa={curr.rasa}
               cardOpacity={exitStyle.opacity}
@@ -294,7 +325,10 @@ export const Lirik: FC<{ frame: number; lines: Baris[] }> = ({ frame, lines }) =
               baris={nextBaris}
               frame={frame}
               size={aTo.size}
-              centerY={computeCenterY(aTo, getLineRevealMetrics(nextBaris, frame, aTo.size, aTo.rot).cardH)}
+              centerY={computeCenterY(
+                aTo,
+                getLineRevealMetrics(nextBaris, frame, aTo.size, aTo.rot).cardH
+              )}
               rot={aTo.rot}
               rasa={next.rasa}
               cardOpacity={enterStyle.opacity}
@@ -320,11 +354,17 @@ export const Lirik: FC<{ frame: number; lines: Baris[] }> = ({ frame, lines }) =
       const aTo = getLyricAnchor(curr);
       const size = aFrom.size + (aTo.size - aFrom.size) * e;
       const rot = aFrom.rot + (aTo.rot - aFrom.rot) * e;
-      const mFrom = getLineRevealMetrics(currBaris, frame, aFrom.size, aFrom.rot);
+      const mFrom = getLineRevealMetrics(
+        currBaris,
+        frame,
+        aFrom.size,
+        aFrom.rot
+      );
       const mTo = getLineRevealMetrics(currBaris, frame, aTo.size, aTo.rot);
       const centerY =
         computeCenterY(aFrom, mFrom.cardH) +
-        (computeCenterY(aTo, mTo.cardH) - computeCenterY(aFrom, mFrom.cardH)) * e;
+        (computeCenterY(aTo, mTo.cardH) - computeCenterY(aFrom, mFrom.cardH)) *
+          e;
       return (
         <AbsoluteFill style={{ pointerEvents: 'none' }}>
           <KartuLirik
@@ -343,7 +383,12 @@ export const Lirik: FC<{ frame: number; lines: Baris[] }> = ({ frame, lines }) =
 
   if (!currBaris) return null;
   const anchor = getLyricAnchor(curr);
-  const metrics = getLineRevealMetrics(currBaris, frame, anchor.size, anchor.rot);
+  const metrics = getLineRevealMetrics(
+    currBaris,
+    frame,
+    anchor.size,
+    anchor.rot
+  );
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>
       <KartuLirik

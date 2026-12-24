@@ -52,20 +52,22 @@ const S06: FC<{ p: number; f: number }> = ({ f }) => {
     boxShadow: '0 14px 36px rgba(10, 6, 4, 0.42)',
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    flexShrink: 0
   };
 
   return (
     <div
       style={{
         position: 'absolute',
-        left: 100,
-        width: 880,
+        left: '50%',
         top: 1090,
+        width: 880,
+        transform: 'translateX(-50%)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        gap: 112,
+        gap: 150,
         opacity: op
       }}
     >
@@ -157,10 +159,12 @@ const S08: FC<{ p: number; f: number }> = ({ f }) => {
     fps: FPS,
     config: { damping: 11, stiffness: 170, mass: 0.7 }
   });
+
   const rippleP = interpolate(f, [4, 28], [0, 1], {
     easing: Easing.out(Easing.cubic),
     ...CLAMP
   });
+
   const rippleOp = interpolate(f, [4, 28], [0.65, 0], CLAMP);
   const rScale = 1 + rippleP * 0.62;
 
@@ -169,37 +173,48 @@ const S08: FC<{ p: number; f: number }> = ({ f }) => {
       style={{
         position: 'absolute',
         left: 540,
-        top: 700,
+        top: 190,
+        width: 124,
+        height: 124,
         transform: 'translate(-50%, -50%)',
-        width: 96,
-        height: 96
+        transformOrigin: 'center center'
       }}
     >
+      {/* Ripple */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
+          width: 124,
+          height: 124,
+          boxSizing: 'border-box',
           borderRadius: '50%',
           border: `3px solid ${WARNA.kertas}`,
           opacity: rippleOp,
-          transform: `scale(${rScale.toFixed(3)})`
+          transform: `scale(${rScale.toFixed(3)})`,
+          transformOrigin: 'center center'
         }}
       />
+
+      {/* Lingkaran hati */}
       <div
         style={{
-          width: 96,
-          height: 96,
+          position: 'absolute',
+          inset: 0,
+          width: 124,
+          height: 124,
           borderRadius: '50%',
           backgroundColor: WARNA.kertas,
           boxShadow: '0 12px 30px rgba(10, 6, 4, 0.44)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          transform: `scale(${sp.toFixed(4)})`
+          transform: `scale(${sp.toFixed(4)})`,
+          transformOrigin: 'center center'
         }}
       >
         <IkonHati
-          size={50}
+          size={64}
           color={WARNA.bata}
         />
       </div>

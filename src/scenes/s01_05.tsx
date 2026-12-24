@@ -20,9 +20,9 @@ const POLAROID_S02: ReadonlyArray<{
   rot: number;
   delay: number;
 }> = [
-  { foto: 'berdua', rasa: 'tanya', left: 105, top: 315, rot: -6, delay: 0 },
-  { foto: 'jendela', rasa: 'tanya', left: 325, top: 350, rot: 3, delay: 10 },
-  { foto: 'apiUnggun', rasa: 'hangat', left: 505, top: 410, rot: 8, delay: 20 }
+  { foto: 'berdua', rasa: 'tanya', left: 165, top: 315, rot: -6, delay: 0 },
+  { foto: 'jendela', rasa: 'tanya', left: 385, top: 350, rot: 3, delay: 10 },
+  { foto: 'apiUnggun', rasa: 'hangat', left: 565, top: 410, rot: 8, delay: 20 }
 ];
 
 const S01: FC<{ p: number; f: number }> = ({ p, f }) => {
@@ -44,7 +44,7 @@ const S01: FC<{ p: number; f: number }> = ({ p, f }) => {
         style={{
           position: 'absolute',
           top: 184,
-          left: 60,
+          left: 100,
           width: 880,
           transform: `translateY(${dy.toFixed(2)}px)`,
           display: 'flex',
@@ -52,6 +52,14 @@ const S01: FC<{ p: number; f: number }> = ({ p, f }) => {
           gap: 12
         }}
       >
+        <svg
+          width={32}
+          height={32}
+          viewBox='0 0 24 24'
+          fill={WARNA.jingga}
+        >
+          <path d='M12 2l2.1 6.9L21 11l-6.9 2.1L12 20l-2.1-6.9L3 11l6.9-2.1L12 2z' />
+        </svg>
         <span
           style={{
             fontFamily: FONT_IOS,
@@ -249,10 +257,10 @@ const S05: FC<{ p: number; f: number }> = ({ f }) => {
       <div
         style={{
           position: 'absolute',
-          left: 499,
-          top: 1050,
+          left: 539,
+          bottom: 170,
           width: 2,
-          height: Math.min(430, lineH),
+          height: Math.min(550, lineH),
           background:
             'linear-gradient(180deg, rgba(244,235,221,0.5) 0%, rgba(244,235,221,0.72) 78%, rgba(244,235,221,0) 100%)'
         }}

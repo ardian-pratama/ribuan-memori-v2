@@ -99,7 +99,7 @@ const S10: FC<{ p: number; f: number }> = ({ p, f }) => {
         style={{
           position: 'absolute',
           top: 184,
-          left: 60,
+          left: 100,
           width: 880,
           transform: `translateY(${dy.toFixed(2)}px)`,
           display: 'flex',
